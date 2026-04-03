@@ -1,0 +1,82 @@
+{{#Name=Simple Divider}}
+{{#Description=Solid line divider with Font Awesome icon and text. Useful to divide groups of cards on your dashboard.}}
+{{#Version=1.0}}
+{{#Author=rmasonjr}}
+{{#CanBeDeleted=False}}
+{{#SaveList=save_use_fa_icon,save_fa_icon,save_text_size,save_text_color,save_text_bold}}
+
+{{includefileraw Dashboards/Cards/Custom/Common/CommonHeader.html}}
+
+{{#get settings that will also be used in the autogenerate settings dialog. This fills the arrays already defined}}
+{{sections[index]="Title"}}
+{{display_text=		get_value 'save_display_text' 	'Change Me' 'Text' 'text'}}
+{{text_size=		get_value 'save_text_size' 		'16' 'Size' 'text'}}
+{{text_color=		get_value 'save_text_color' 	'#FFFFFF' 'Color' 'color'}}
+{{text_bold=		get_value 'save_text_bold' 		'on' 'Bold' 'toggle'}}
+
+{{sections[index]="Line"}}
+{{line_width=		get_value 'save_line_width' 	'300' 'Width' 'text'}}
+{{line_height=		get_value 'save_line_height' 	'10' 'Height' 'text'}}
+{{line_color=		get_value 'save_line_color' 	'#FFFFFF' 'Color' 'color'}}
+
+{{sections[index]="Optional Font Awesome settings"}}
+{{use_fa_icon=		get_value 'save_use_fa_icon'	'on' 'toggle'}}
+{{fa_icon=			get_value 'save_fa_icon'		'fal fa-house'}}
+
+{{# normal display HTML is here. This is what is displayed when viewing the card in non-edit mode}}
+<style>
+
+.container{{w.id}} {
+	{{if w.height > 0}}
+    height: {{w.height}}px;
+	{{end}}
+	display: flex;
+	flex-direction: column;
+    justify-content: center;
+	padding: 4px;
+	{{if text_bold=='on'}}
+	font-weight: bold;
+	{{end}}
+
+.line-card{{w.id}} {
+		color: {{text_color}}; 
+		/* padding: 2px;
+		margin-bottom: 2px; */
+		align-items: center;
+		display: flex;
+	}
+
+.custom-line{{w.id}} {
+	  color: {{text_color}};
+      width: {{line_width}}px;
+      height: {{line_height}}px;
+      background: linear-gradient(to right, {{line_color}} 100%, transparent 100%);
+      /* margin-left: 5px; */
+    }
+
+</style>
+
+<div class="container{{w.id}}">
+	<div class="line-card{{w.id}}">
+		<div>
+	    	<div>{{display_text}}</div>
+    		<div class="custom-line{{w.id}}"></div>
+  		</div>
+	</div>
+</div>
+		
+
+{{#if we are not in edit mode, don't bother including the edit mode content}}
+{{if dbs.edit_mode}}
+
+{{includefileraw Dashboards/Cards/Custom/Common/CommonSettingsDialog.html}}
+
+{{#script used only for edit mode}}
+{{includefileraw Dashboards/Cards/Custom/Common/CommonScript.html}}
+
+{{else}}
+<script>
+//script for non edit mode, add any script needed for your custom card
+
+</script>
+{{end}}
